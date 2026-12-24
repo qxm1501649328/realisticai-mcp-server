@@ -1,0 +1,51 @@
+{
+  "name": "@realisticai/mcp-server",
+  "version": "0.1.0",
+  "description": "Generate and edit images from MCP clients, including local image uploads.",
+  "mcpName": "io.github.qxm1501649328/realisticai-mcp-server",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "realisticai-mcp-server": "dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE", "server.json"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qxm1501649328/realisticai-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qxm1501649328/realisticai-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-photography",
+    "image-generation",
+    "image-editing",
+    "claude",
+    "cursor",
+    "realisticai"
+  ],
+  "homepage": "https://realisticai.net",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.4.3",
+    "file-type": "22.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.8.3"
+  }
+}

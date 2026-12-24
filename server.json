@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qxm1501649328/realisticai-mcp-server",
+  "title": "Realistic AI",
+  "description": "Generate and edit images, check credits and track image tasks with Realistic AI.",
+  "version": "0.1.0",
+  "websiteUrl": "https://realisticai.net/settings/api-keys",
+  "repository": {
+    "url": "https://github.com/qxm1501649328/realisticai-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@realisticai/mcp-server",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "REALISTICAI_API_KEY",
+          "description": "API key from https://realisticai.net/settings/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "REALISTICAI_MCP_URL",
+          "description": "Optional trusted MCP endpoint override",
+          "default": "https://realisticai.net/api/mcp"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://realisticai.net/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Enter Bearer followed by a space and your API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
